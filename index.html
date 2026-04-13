@@ -1,0 +1,251 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .wrap {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 2rem;
+    font-family: var(--font-sans);
+  }
+
+  .header { margin-bottom: 1.25rem; text-align: center; }
+  .header h2 { font-size: clamp(20px, 5vw, 26px); font-weight: 500; color: var(--color-text-primary); }
+  .header p { font-size: clamp(13px, 3.5vw, 15px); color: var(--color-text-secondary); margin-top: 5px; }
+
+  .input-card {
+    background: #EAF3DE;
+    border: 2.5px solid #3B6D11;
+    border-radius: 18px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 12px;
+    transition: border-color 0.15s;
+    width: 100%;
+  }
+  .input-card:focus-within { border-color: #27500A; }
+  .input-label { color: #27500A; font-size: clamp(13px, 3.5vw, 15px); font-weight: 500; margin-bottom: 8px; }
+
+  textarea {
+    width: 100%; border: none; background: transparent;
+    font-size: clamp(16px, 4vw, 18px); color: #173404;
+    font-family: var(--font-sans); resize: none; outline: none;
+    line-height: 1.65; min-height: 100px;
+  }
+  textarea::placeholder { color: #639922; }
+
+  .actions {
+    display: flex; gap: 10px; align-items: center;
+    flex-wrap: wrap; margin-bottom: 14px;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    background: #3B6D11; color: #EAF3DE;
+    border: none; border-radius: 12px;
+    padding: 12px 0; font-size: clamp(15px, 4vw, 17px);
+    font-family: var(--font-sans); cursor: pointer; font-weight: 500;
+    transition: opacity 0.15s; flex: 1; min-width: 130px; max-width: 220px;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .btn-sec {
+    background: transparent; color: var(--color-text-secondary);
+    border: 1.5px solid var(--color-border-secondary);
+    border-radius: 12px; padding: 11px 0;
+    font-size: clamp(14px, 3.5vw, 16px);
+    font-family: var(--font-sans); cursor: pointer;
+    flex: 1; min-width: 90px; max-width: 140px; text-align: center;
+  }
+  .btn-sec:hover { background: var(--color-background-secondary); }
+
+  .badge-free {
+    font-size: 12px; padding: 4px 10px; border-radius: 20px;
+    background: #EAF3DE; color: #27500A; font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .result-card {
+    background: #FBEAF0;
+    border: 2.5px solid #993556;
+    border-radius: 18px;
+    padding: 1.1rem 1.2rem;
+    min-height: 160px;
+    width: 100%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .result-label {
+    color: #72243E; font-size: clamp(13px, 3.5vw, 15px);
+    font-weight: 500; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .result-empty { color: #D4537E; font-size: clamp(14px, 4vw, 16px); text-align: center; padding: 2rem 0; }
+
+  .chars {
+    font-size: clamp(38px, 10vw, 54px);
+    letter-spacing: clamp(2px, 1.5vw, 6px);
+    color: #4B1528; line-height: 1.35;
+    margin-bottom: 16px; font-weight: 400; word-break: break-all;
+  }
+
+  .divider { height: 1.5px; background: #F4C0D1; margin: 12px 0; }
+
+  .pinyin-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+  .pinyin-char {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    background: #F4C0D1; border-radius: 12px;
+    padding: clamp(6px, 2vw, 10px) clamp(8px, 2.5vw, 13px);
+    min-width: 40px;
+  }
+  .pinyin-char .py { font-size: clamp(12px, 3vw, 15px); color: #72243E; font-weight: 500; white-space: nowrap; }
+  .pinyin-char .zh { font-size: clamp(24px, 6vw, 32px); color: #4B1528; font-weight: 400; }
+
+  .pinyin-full-label { font-size: clamp(12px, 3vw, 14px); font-weight: 500; color: #72243E; margin-bottom: 5px; }
+  .pinyin-full { font-size: clamp(15px, 4vw, 18px); color: #4B1528; line-height: 1.7; word-break: break-word; }
+
+  .copy-btn {
+    background: #F4C0D1; border: none; border-radius: 8px;
+    padding: 5px 12px; font-size: clamp(12px, 3vw, 14px); color: #72243E;
+    cursor: pointer; font-family: var(--font-sans); margin-left: auto;
+  }
+  .copy-btn:hover { background: #ED93B1; }
+
+  .dots { display: inline-flex; gap: 5px; align-items: center; }
+  .dots span { width: 7px; height: 7px; border-radius: 50%; background: #D4537E; animation: blink 1.2s infinite; }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:0.15} 40%{opacity:1} }
+
+  .load-msg { font-size: clamp(13px, 3.5vw, 15px); color: #D4537E; margin-top: 10px; }
+  .err { font-size: clamp(13px, 3.5vw, 15px); color: var(--color-text-danger); line-height: 1.5; }
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <h2>Español → 中文</h2>
+    <p>Traducción gratuita al chino mandarín con caracteres y pinyin</p>
+  </div>
+
+  <div class="input-card">
+    <div class="input-label">Escribe en español</div>
+    <textarea id="input" placeholder="Escribe aquí... (Ctrl+Enter para traducir)" rows="4"></textarea>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" id="btn-translate">Traducir</button>
+    <button class="btn-sec" id="btn-clear">Limpiar</button>
+    <span class="badge-free">100% gratuito</span>
+  </div>
+
+  <div class="result-card" id="result-panel">
+    <div class="result-empty" id="empty-state">La traducción aparecerá aquí</div>
+
+    <div id="loading-state" style="display:none; text-align:center; padding:1.5rem 0;">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="load-msg" id="load-msg">Traduciendo...</div>
+    </div>
+
+    <div id="error-state" style="display:none;">
+      <span class="err" id="error-msg"></span>
+    </div>
+
+    <div id="result-content" style="display:none;">
+      <div class="result-label">
+        Caracteres chinos
+        <button class="copy-btn" id="copy-btn">Copiar</button>
+      </div>
+      <div class="chars" id="chars-out"></div>
+      <div class="divider"></div>
+      <div class="pinyin-full-label">Pinyin por carácter</div>
+      <div class="pinyin-row" id="pinyin-pairs"></div>
+      <div class="pinyin-full-label">Pinyin completo</div>
+      <div class="pinyin-full" id="pinyin-full"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
+<script>
+const inputEl = document.getElementById('input');
+const btnTranslate = document.getElementById('btn-translate');
+const btnClear = document.getElementById('btn-clear');
+const emptyState = document.getElementById('empty-state');
+const resultContent = document.getElementById('result-content');
+const loadingState = document.getElementById('loading-state');
+const errorState = document.getElementById('error-state');
+const errorMsg = document.getElementById('error-msg');
+const charsOut = document.getElementById('chars-out');
+const pinyinPairs = document.getElementById('pinyin-pairs');
+const pinyinFull = document.getElementById('pinyin-full');
+const copyBtn = document.getElementById('copy-btn');
+const loadMsg = document.getElementById('load-msg');
+
+function setState(s) {
+  emptyState.style.display = s === 'empty' ? 'block' : 'none';
+  resultContent.style.display = s === 'result' ? 'block' : 'none';
+  loadingState.style.display = s === 'loading' ? 'block' : 'none';
+  errorState.style.display = s === 'error' ? 'block' : 'none';
+}
+
+inputEl.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) translate();
+});
+btnClear.addEventListener('click', () => { inputEl.value = ''; setState('empty'); inputEl.focus(); });
+copyBtn.addEventListener('click', () => {
+  navigator.clipboard.writeText(charsOut.textContent).then(() => {
+    copyBtn.textContent = '✓ Copiado';
+    setTimeout(() => copyBtn.textContent = 'Copiar', 1800);
+  });
+});
+
+function getPinyin(text) {
+  try {
+    const pp = window.pinyinPro;
+    if (!pp) return { full: '', pairs: [] };
+    const fullPy = pp.pinyin(text, { toneType: 'symbol', separator: ' ' });
+    const pairs = Array.from(text).map(ch => {
+      if (/[\u4e00-\u9fff]/.test(ch)) return { zh: ch, py: pp.pinyin(ch, { toneType: 'symbol' }) };
+      return ch.trim() ? { zh: ch, py: ch } : null;
+    }).filter(Boolean);
+    return { full: fullPy, pairs };
+  } catch(e) { return { full: '', pairs: [] }; }
+}
+
+async function translate() {
+  const text = inputEl.value.trim();
+  if (!text) return;
+  btnTranslate.disabled = true;
+  setState('loading');
+  loadMsg.textContent = 'Traduciendo...';
+  try {
+    const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=es|zh`);
+    const data = await res.json();
+    if (!res.ok || data.responseStatus !== 200) throw new Error(data.responseDetails || 'Error en la traducción');
+    const translated = data.responseData.translatedText;
+    if (!translated) throw new Error('No se obtuvo traducción');
+    charsOut.textContent = translated;
+    loadMsg.textContent = 'Generando pinyin...';
+    const { full, pairs } = getPinyin(translated);
+    pinyinFull.textContent = full || '(no disponible)';
+    pinyinPairs.innerHTML = '';
+    pairs.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'pinyin-char';
+      div.innerHTML = `<span class="py">${p.py}</span><span class="zh">${p.zh}</span>`;
+      pinyinPairs.appendChild(div);
+    });
+    setState('result');
+  } catch(e) {
+    errorMsg.textContent = 'Error: ' + (e.message || 'Intenta de nuevo.');
+    setState('error');
+  } finally {
+    btnTranslate.disabled = false;
+  }
+}
+
+btnTranslate.addEventListener('click', translate);
+</script>
